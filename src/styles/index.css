@@ -1,0 +1,201 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/big-shoulders-display';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Theme is driven by data-theme on <html>; see index.html and useThemeSync. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Projection booth tokens. See DESIGN.md.
+ * Light reads like a printed call sheet, dark like a cinema at night.
+ * One accent: tungsten amber, used for the primary action, focus and the active nav item.
+ */
+:root {
+  --canvas: oklch(0.982 0.003 85);
+  --surface: oklch(1 0 0);
+  --raised: oklch(0.953 0.005 85);
+  --line: oklch(0.885 0.007 80);
+  --line-strong: oklch(0.78 0.01 75);
+  --ink: oklch(0.22 0.012 60);
+  --muted: oklch(0.45 0.012 60);
+  --faint: oklch(0.54 0.01 60);
+  --accent: oklch(0.8 0.155 75);
+  --accent-hover: oklch(0.75 0.16 70);
+  --on-accent: oklch(0.2 0.03 60);
+  --accent-ink: oklch(0.5 0.13 58);
+  --ok: oklch(0.52 0.13 150);
+  --danger: oklch(0.55 0.19 27);
+  --scrim: oklch(0.15 0.01 60);
+  --shadow-pop: 0 12px 32px -12px oklch(0.2 0.02 60 / 0.28);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --canvas: oklch(0.165 0.006 60);
+  --surface: oklch(0.2 0.007 60);
+  --raised: oklch(0.245 0.008 60);
+  --line: oklch(0.3 0.008 60);
+  --line-strong: oklch(0.4 0.01 60);
+  --ink: oklch(0.93 0.012 80);
+  --muted: oklch(0.74 0.01 75);
+  --faint: oklch(0.64 0.01 70);
+  --accent: oklch(0.8 0.14 75);
+  --accent-hover: oklch(0.85 0.13 78);
+  --on-accent: oklch(0.2 0.03 60);
+  --accent-ink: oklch(0.83 0.13 76);
+  --ok: oklch(0.76 0.13 150);
+  --danger: oklch(0.71 0.16 27);
+  --scrim: oklch(0.1 0.006 60);
+  --shadow-pop: 0 16px 40px -12px oklch(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Modular scale, ratio 1.25 on a 16px base. */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+  --text-5xl: 3.815rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
+
+  --shadow-pop: var(--shadow-pop);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-enter: enter 200ms var(--ease-out) both;
+  --animate-pop: pop 160ms var(--ease-out) both;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--accent) 45%, transparent);
+    color: var(--ink);
+  }
+
+  img {
+    color: transparent; /* hide alt text flash while loading */
+  }
+
+  dialog::backdrop {
+    background: color-mix(in oklch, var(--scrim) 72%, transparent);
+  }
+}
+
+@layer components {
+  /* Page gutter shared by the shell, rows and grids so scrollers line up with headings. */
+  .gutter {
+    padding-inline: var(--gutter);
+  }
+
+  /* Skeleton block. The shimmer is a sweep of the raised tone, removed for reduced motion. */
+  .skeleton {
+    background: linear-gradient(
+      100deg,
+      var(--raised) 40%,
+      color-mix(in oklch, var(--raised) 55%, var(--line)) 50%,
+      var(--raised) 60%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: var(--radius-sm);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+:root {
+  --gutter: clamp(1rem, 4vw, 3rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
