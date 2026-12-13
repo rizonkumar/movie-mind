@@ -6,12 +6,12 @@ Find something worth watching. Movie Mind is a film and TV discovery app built o
 
 ## Features
 
-- **Home:** a featured hero, trending, top 10, now playing and on-the-air rails, and recently viewed.
-- **Discover movies and series:** filter by genre, year range, rating, runtime, language, streaming provider and keyword, and sort the results. Filters live in the URL, so they can be shared.
+- **Home:** a featured hero, trending, top 10 this week, in cinemas, coming soon, series on air, all-time best rated, recently viewed, and recommendations based on your library.
+- **Discover movies and series:** filter by genre, year range, rating and streaming provider in your region, narrow by a keyword picked on any title page, and sort the results. Filters live in the URL, so they can be shared.
 - **Detail pages** (one TMDB request each, via `append_to_response`):
   - Overview: tagline, key crew, top cast, facts (budget, revenue, release dates by type, countries, languages, keywords, social links), where to watch by region, collection, recommendations and similar titles.
   - Tabs for full cast & crew by department, seasons and episodes, videos, an image gallery with a lightbox, and reviews.
-- **People:** biography, photos, also-known-as, and a filmography grouped by year and department.
+- **People:** biography, photos, also-known-as, and acting and crew filmographies sorted by year.
 - **Trailers:** an in-app player driven by the URL (`?play=movie-123`), so it is deep-linkable and the back button closes it.
 - **Command palette:** <kbd>⌘K</kbd> or <kbd>/</kbd> for search across movies, series and people, with recent searches.
 - **Library:**

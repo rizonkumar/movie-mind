@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Outlet, ScrollRestoration, useNavigation } from 'react-router';
+import { Outlet, ScrollRestoration, useNavigation, type Location } from 'react-router';
 import { MobileTabBar, MobileTopBar } from '@/components/layout/MobileBars';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { TrailerDialog } from '@/components/media/TrailerDialog';
@@ -21,6 +21,12 @@ function RouteProgress() {
     />
   );
 }
+
+/**
+ * Every fresh page load gets the history key "default", so keying by it alone would restore
+ * the last page's scroll offset onto whatever URL is loaded next in the same tab.
+ */
+const scrollKey = (location: Location) => (location.key === 'default' ? location.pathname + location.search : location.key);
 
 export function AppShell() {
   useThemeSync();
@@ -50,7 +56,7 @@ export function AppShell() {
       <MobileTabBar />
       <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
       <TrailerDialog />
-      <ScrollRestoration />
+      <ScrollRestoration getKey={scrollKey} />
     </SearchContext.Provider>
   );
 }
