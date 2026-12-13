@@ -1,193 +1,67 @@
-# Movie-Mind
+# Movie Mind
 
-Movie-Mind is a comprehensive React-based web application for exploring movies, TV shows, and people in the entertainment industry. It leverages the TMDB API to provide up-to-date information on trending and popular content, as well as detailed information on specific titles and individuals.
+Find something worth watching. Movie Mind is a film and TV discovery app built on the [TMDB](https://www.themoviedb.org/) API: trending rails, filterable discovery, deep detail pages, trailers and a personal library that stays in your browser.
 
-## Live Demo: https://movie-mind-rizon.netlify.app/
+**Live:** https://movie-mind-rizon.netlify.app/
 
-## Key Features
+## Features
 
-1. **Dynamic Content Browsing**
+- **Home:** a featured hero, trending, top 10, now playing and on-the-air rails, and recently viewed.
+- **Discover movies and series:** filter by genre, year range, rating, runtime, language, streaming provider and keyword, and sort the results. Filters live in the URL, so they can be shared.
+- **Detail pages** (one TMDB request each, via `append_to_response`):
+  - Overview: tagline, key crew, top cast, facts (budget, revenue, release dates by type, countries, languages, keywords, social links), where to watch by region, collection, recommendations and similar titles.
+  - Tabs for full cast & crew by department, seasons and episodes, videos, an image gallery with a lightbox, and reviews.
+- **People:** biography, photos, also-known-as, and a filmography grouped by year and department.
+- **Trailers:** an in-app player driven by the URL (`?play=movie-123`), so it is deep-linkable and the back button closes it.
+- **Command palette:** <kbd>⌘K</kbd> or <kbd>/</kbd> for search across movies, series and people, with recent searches.
+- **Library:**
+  - favourites, watchlist and watched lists, with stats;
+  - JSON export and import;
+  - stored in localStorage, with migration of the old v1 data.
+- **Region aware:** watch providers and certifications follow your chosen region.
+- **Light and dark themes**, a collapsible sidebar (<kbd>[</kbd>) and a mobile tab bar.
+- **Resilient states:** layout-matched skeletons, typed error states with retry, a film-strip 404 and a route error screen.
 
-   - Trending movies and TV shows
-   - Popular content across categories
-   - Dedicated sections for Movies, TV Shows, and People
+## Stack
 
-2. **Advanced Filtering**
+| Area | Choice |
+| --- | --- |
+| UI | React 19, TypeScript 6 |
+| Build | Vite 8 |
+| Styling | Tailwind CSS v4 with OKLCH design tokens (see [DESIGN.md](DESIGN.md)) |
+| Routing | React Router 8 (data router, lazy routes) |
+| Server state | TanStack Query 5 |
+| Client state | Redux Toolkit (library, preferences, history; persisted) |
+| Icons and type | Hugeicons; Big Shoulders Display, Hanken Grotesk, JetBrains Mono |
+| Tests and lint | Vitest, ESLint 10 flat config |
 
-   - Category-based filtering (e.g., popular, top-rated, upcoming, now playing for movies)
-   - Time-based filtering for trending content (day/week)
+## Getting started
 
-3. **Infinite Scrolling**
-
-   - Seamless loading of additional content as the user scrolls
-
-4. **Detailed Information Pages**
-
-   - In-depth details for movies, TV shows, and people
-   - Includes recommendations, similar content, and external IDs
-
-5. **Responsive Design**
-
-   - Tailwind CSS for a mobile-friendly, adaptive layout
-
-6. **State Management**
-
-   - Redux for efficient state management across the application
-
-7. **Error Handling and Loading States**
-
-   - Custom error displays for better user experience
-   - Shimmer effects during content loading
-
-8. **Search Functionality**
-
-   - Global search bar for finding specific content
-
-9. **Video Integration**
-
-   - Trailer viewing capability for movies and TV shows
-
-10. **Watch Providers**
-
-    - Information on where to watch content (region-specific)
-
-11. **Multi-language Support**
-
-    - Translations available for content descriptions
-
-12. **External Links**
-    - Links to social media and other external platforms for more information
-
-## Folder Structure
-
-```plaintext
-MOVIE-MIND/
-│
-├── public/
-│
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── common/
-│   │   │   ├── Cards/
-│   │   │   ├── ErrorDisplay/
-│   │   │   ├── Filtering/
-│   │   │   ├── Headers/
-│   │   │   ├── HorizontalCards/
-│   │   │   └── Navigation/
-│   │   ├── Home/
-│   │   ├── MovieDetails/
-│   │   ├── Movies/
-│   │   ├── People/
-│   │   ├── PeopleDetail/
-│   │   ├── Popular/
-│   │   ├── Trending/
-│   │   ├── TVDetail/
-│   │   └── TvShows/
-│   ├── store/
-│   │   ├── actions/
-│   │   │   ├── movieActions.jsx
-│   │   │   ├── personActions.jsx
-│   │   │   └── tvShowActions.jsx
-│   │   └── reducers/
-│   │       ├── movieSlice.jsx
-│   │       ├── personSlice.jsx
-│   │       └── tvShowSlice.jsx
-│   ├── utils/
-│   │   └── axios.jsx
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-│
-├── .gitignore
-├── index.html
-├── package.json
-├── README.md
-└── vite.config.js
+```bash
+nvm use               # Node 24
+npm install
+cp .env.example .env  # add your TMDB v4 read access token
+npm run dev
 ```
 
-## Installation and Setup
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Dev server |
+| `npm run build` | Typecheck and production build |
+| `npm run lint` | ESLint, zero warnings allowed |
+| `npm run typecheck` | `tsc -b` |
+| `npm test` | Vitest |
 
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/your-username/movie-mind.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd movie-mind
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Create a `.env` file in the root directory and add your TMDB API token:
-
-   ```plaintext
-   VITE_TMDB_API_TOKEN=your_api_token_here
-   ```
-
-5. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-## Usage
-
-After starting the development server, open your browser and navigate to `http://localhost:5173` (or the port specified by Vite).
-
-Navigate through the application using the sidebar menu:
-
-- **Home**: Overview of trending and popular content
-- **Trending**: Latest trending movies and TV shows
-- **Popular**: Most popular movies and TV shows
-- **Movies**: Browse and filter movies
-- **TV Shows**: Browse and filter TV shows
-- **People**: Explore information about actors and crew members
-
-Use the search bar in the top navigation to find specific content across all categories.
-
-## Technologies Used
-
-- React 18
-- Redux Toolkit for state management
-- React Router for navigation
-- Axios for API requests
-- Tailwind CSS for styling
-- Vite as the build tool and development server
-
-## API Integration
-
-This project uses the TMDB (The Movie Database) API. You'll need to sign up for an API key at [The Movie Database API](https://www.themoviedb.org/documentation/api) to run the application locally.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License.
-
-## Acknowledgements
-
-- [The Movie Database (TMDB)](https://www.themoviedb.org/) for providing the API
-- [React](https://reactjs.org/)
-- [Redux](https://redux.js.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Vite](https://vitejs.dev/)
+## Project structure
 
 ```
-
+src/
+  app/          router, shell, query client, error and 404 screens
+  components/   ui primitives, layout, media cards and rails, search palette
+  features/     home, browse, title, person, library pages
+  lib/          TMDB client, query factories, formatters, hooks
+  store/        Redux slices and persistence
+  styles/       tokens and global CSS
 ```
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
